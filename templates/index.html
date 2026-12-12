@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NLP Spell Checker</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+  <header class="topbar">
+    <h1>NLP Spell Checker</h1>
+    <p class="subtitle">Non-word &amp; real-word detection via Minimum Edit Distance and Bigram context</p>
+  </header>
+
+  <main class="grid">
+    <!-- Left Column: Editor, Controls, and Status Area -->
+    <div class="left-stack">
+      <section class="card editor-panel">
+        <div class="panel-header">
+          <div>
+            <h2>Text Editor</h2>
+            <p class="hint">Input text.</p>
+          </div>
+          <div class="legend-inline">
+            <span class="badge nonword-badge">Non-word</span>
+            <span class="badge realword-badge">Real-word</span>
+          </div>
+        </div>
+
+        <div class="editor-stack">
+          <div id="backdrop" class="backdrop" aria-hidden="true"></div>
+          <textarea
+            id="textEditor"
+            class="editor-textarea"
+            maxlength="500"
+            rows="7"
+            placeholder="Type up to 500 characters (e.g., 'Flase, the quick brown foz jumps ovre the lazy dog.')"
+          ></textarea>
+
+          <!-- Floating Inline Popover when clicking a highlighted word -->
+          <div id="inlinePopover" class="popover hidden" role="dialog" aria-label="Spelling suggestions">
+            <div class="popover-header">
+              <strong id="popWord"></strong>
+              <span id="popType" class="tag"></span>
+              <button id="closePopoverBtn" class="icon-btn" type="button">&times;</button>
+            </div>
+            <div id="popSuggestions" class="popover-list"></div>
+          </div>
+        </div>
+
+        <div class="counter-wrap">
+          <div class="progress-track">
+            <div id="charProgress" class="progress-fill"></div>
+          </div>
+          <span id="charCounter" class="counter">0 / 500</span>
+        </div>
+      </section>
+
+      <!-- Controls Card -->
+      <section class="card controls-panel">
+        <button id="checkBtn" class="btn primary" type="button">Check Spelling</button>
+        <button id="clearBtn" class="btn secondary" type="button">Clear</button>
+      </section>
+
+      <!-- Status Area Card -->
+      <section class="card status-panel">
+        <h3>Status Area</h3>
+        <p id="statusText" class="status-text">Ready. Type text above or click Check Spelling.</p>
+      </section>
+    </div>
+
+    <!-- Right Column: Corpus Explorer -->
+    <section class="card corpus-panel">
+      <div class="panel-header">
+        <h2>Corpus Vocabulary</h2>
+        <span id="corpusStats" class="pill-stat">Loading...</span>
+      </div>
+
+      <div class="corpus-controls">
+        <input
+          id="corpusSearch"
+          type="text"
+          class="search-input"
+          placeholder="Search word..."
+        />
+        <select id="corpusSort" class="select-input" aria-label="Sort order">
+          <option value="asc">Sort: A &rarr; Z</option>
+          <option value="desc">Sort: Z &rarr; A</option>
+        </select>
+      </div>
+
+      <div class="corpus-table-wrap">
+        <table class="corpus-table">
+          <thead>
+            <tr>
+              <th>Word</th>
+              <th>Corpus Count</th>
+            </tr>
+          </thead>
+          <tbody id="corpusBody">
+            <tr><td colspan="2" class="hint">Loading corpus...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

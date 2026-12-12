@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Flask Tabs</title>
+  <style>
+    nav a { margin-right: 12px; text-decoration: none; }
+    nav a.active { font-weight: bold; text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="{{ url_for('spell_check') }}" class="{{ 'active' if active_tab == 'spell_check' else '' }}">Spelling Checking System</a>
+    <a href="{{ url_for('about') }}" class="{{ 'active' if active_tab == 'about' else '' }}">About</a>
+  </nav>
+  <hr>
+  {% block content %}{% endblock %}
+</body>
+</html>
