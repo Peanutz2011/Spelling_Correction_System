@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NLP Spell Checker</title>
+  <title>Spelling Checker</title>
   <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
 </head>
 <body>
   <header class="topbar">
-    <h1>NLP Spell Checker</h1>
-    <p class="subtitle">Non-word &amp; real-word detection via Minimum Edit Distance and Bigram context</p>
+    <h1>Spelling Checker</h1>
+    <p class="subtitle">Spelling errors detection &amp; correction system...</p>
   </header>
 
   <main class="grid">
@@ -58,7 +58,7 @@
 
       <!-- Controls Card -->
       <section class="card controls-panel">
-        <button id="checkBtn" class="btn primary" type="button">Check Spelling</button>
+        <!-- <button id="checkBtn" class="btn primary" type="button">Check Spelling</button> -->
         <button id="clearBtn" class="btn secondary" type="button">Clear</button>
       </section>
 
@@ -84,6 +84,7 @@
           placeholder="Search word..."
         />
         <select id="corpusSort" class="select-input" aria-label="Sort order">
+          <option value="freq_desc">Sort: Frequency (High &rarr; Low)</option>
           <option value="asc">Sort: A &rarr; Z</option>
           <option value="desc">Sort: Z &rarr; A</option>
         </select>

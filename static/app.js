@@ -4,7 +4,7 @@ const editor = document.getElementById("textEditor");
 const backdrop = document.getElementById("backdrop");
 const charCounter = document.getElementById("charCounter");
 const charProgress = document.getElementById("charProgress");
-const checkBtn = document.getElementById("checkBtn");
+// const checkBtn = document.getElementById("checkBtn");
 const clearBtn = document.getElementById("clearBtn");
 const statusText = document.getElementById("statusText");
 
@@ -187,7 +187,7 @@ editor.addEventListener("input", () => {
 });
 
 editor.addEventListener("scroll", syncScroll);
-checkBtn.addEventListener("click", runSpellCheck);
+// checkBtn.addEventListener("click", runSpellCheck);
 
 clearBtn.addEventListener("click", () => {
   editor.value = "";
