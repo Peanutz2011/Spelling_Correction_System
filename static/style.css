@@ -1,18 +1,15 @@
-* {
-  box-sizing: border-box;
-}
-
 body {
   margin: 0;
-  font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-  background: #f1f5f9;
-  color: #1e293b;
+  font-family: system-ui, Segoe UI, Roboto, sans-serif;
+  background: #e0e0e0;
+  color: #10272c;
 }
 
 .topbar {
-  background: #0f172a;
+  background: #183a47;
   color: #f8fafc;
-  padding: 1.1rem 2rem;
+  padding: 1.5rem 2rem;
+  text-align: center;
 }
 
 .topbar h1 {
@@ -23,23 +20,15 @@ body {
 .subtitle {
   margin: 0.25rem 0 0;
   font-size: 0.9rem;
-  color: #cbd5e1;
+  color: #95a2b3;
 }
 
 .grid {
   display: grid;
-  grid-template-columns: 1.35fr 1fr;
-  gap: 1.25rem;
-  max-width: 1200px;
-  margin: 1.5rem auto;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 1.5rem;
+  margin: 1.5rem 1.5rem;
   padding: 0 1.25rem;
-  align-items: start;
-}
-
-@media (max-width: 860px) {
-  .grid {
-    grid-template-columns: 1fr;
-  }
 }
 
 .left-stack {
@@ -50,7 +39,7 @@ body {
 
 .card {
   background: #ffffff;
-  border: 1px solid #e2e8f0;
+  border: 1px solid #ffffff;
   border-radius: 10px;
   padding: 1.15rem;
   box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
@@ -69,12 +58,6 @@ body {
   font-size: 1.08rem;
 }
 
-.hint {
-  margin: 0.2rem 0 0;
-  font-size: 0.84rem;
-  color: #64748b;
-}
-
 .legend-inline {
   display: flex;
   gap: 0.4rem;
@@ -82,19 +65,19 @@ body {
 
 .badge {
   font-size: 0.75rem;
-  padding: 0.2rem 0.55rem;
-  border-radius: 999px;
+  padding: 0.5rem 0.5rem;
   font-weight: 600;
+  border-radius: 1px;
 }
 
 .nonword-badge {
-  background: #fee2e2;
-  color: #991b1b;
+  background: #ffbbbb;
+  color: #971919;
 }
 
 .realword-badge {
-  background: #fef3c7;
-  color: #92400e;
+  background: #99fcd6;
+  color: #086441;
 }
 
 /* Overlay Editor */
@@ -103,6 +86,8 @@ body {
   border: 1px solid #cbd5e1;
   border-radius: 8px;
   background: #ffffff;
+  margin-bottom: 20px;
+  height: 300px;
 }
 
 .backdrop,
@@ -140,15 +125,13 @@ body {
 }
 
 mark.err-nonword {
-  background: rgba(239, 68, 68, 0.2);
-  border-bottom: 2px solid #dc2626;
+  background: #ffbbbb;
   border-radius: 2px;
   color: transparent;
 }
 
 mark.err-realword {
-  background: rgba(245, 158, 11, 0.24);
-  border-bottom: 2px solid #d97706;
+  background: #99fcd6;
   border-radius: 2px;
   color: transparent;
 }
@@ -156,15 +139,12 @@ mark.err-realword {
 /* Floating Inline Suggestion Popover */
 .popover {
   position: absolute;
-  left: 0.9rem;
-  bottom: 0.75rem;
-  z-index: 10;
   background: #ffffff;
   border: 1px solid #93c5fd;
-  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.14);
   border-radius: 8px;
-  padding: 0.65rem 0.8rem;
-  max-width: calc(100% - 1.8rem);
+  padding: 0.4rem 0.5rem;
+  margin-top: -10px;
+  margin-left: 10px;
 }
 
 .hidden {
@@ -176,7 +156,7 @@ mark.err-realword {
   align-items: center;
   gap: 0.45rem;
   margin-bottom: 0.45rem;
-  font-size: 0.88rem;
+  font-size: 1rem;
 }
 
 .tag {
@@ -186,6 +166,16 @@ mark.err-realword {
   background: #dbeafe;
   color: #1e40af;
   font-weight: 600;
+}
+
+.tag-non-word {
+  background: #ffbbbb;
+  color: #971919;
+}
+
+.tag-real-word {
+  background: #99fcd6;
+  color: #086441;
 }
 
 .icon-btn {
@@ -223,74 +213,11 @@ mark.err-realword {
   color: #ffffff;
 }
 
-.ed-pill {
-  font-size: 0.72rem;
-  background: #ffffff;
-  color: #0f172a;
-  padding: 0.08rem 0.35rem;
-  border-radius: 4px;
-}
-
-/* Character Counter Bar */
-.counter-wrap {
-  margin-top: 0.75rem;
-}
-
-.progress-track {
-  width: 100%;
-  height: 5px;
-  background: #e2e8f0;
-  border-radius: 999px;
-  overflow: hidden;
-  margin-bottom: 0.35rem;
-}
-
-.progress-fill {
-  height: 100%;
-  width: 0%;
-  background: #2563eb;
-  transition: width 0.15s ease;
-}
-
-.counter {
-  font-size: 0.84rem;
-  font-weight: 600;
-  color: #475569;
-}
-
-/* Controls & Status Panels */
-.controls-panel {
+/* .controls-panel {
   display: flex;
   justify-content: center;
   gap: 0.75rem;
-}
-
-.btn {
-  padding: 0.55rem 1.2rem;
-  border-radius: 6px;
-  border: none;
-  font-size: 0.9rem;
-  font-weight: 600;
-  cursor: pointer;
-}
-
-.btn.primary {
-  background: #2563eb;
-  color: #ffffff;
-}
-
-.btn.primary:hover {
-  background: #1d4ed8;
-}
-
-.btn.secondary {
-  background: #64748b;
-  color: #ffffff;
-}
-
-.btn.secondary:hover {
-  background: #475569;
-}
+} */
 
 .status-panel h3 {
   margin: 0 0 0.35rem;
@@ -320,12 +247,12 @@ mark.err-realword {
 }
 
 .search-input,
-.select-input {
+/* .select-input {
   padding: 0.45rem 0.65rem;
   border: 1px solid #cbd5e1;
   border-radius: 6px;
   font-size: 0.88rem;
-}
+} */
 
 .search-input {
   flex: 1;

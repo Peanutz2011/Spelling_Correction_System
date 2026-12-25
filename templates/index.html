@@ -8,18 +8,18 @@
 </head>
 <body>
   <header class="topbar">
-    <h1>Spelling Checker</h1>
-    <p class="subtitle">Spelling errors detection &amp; correction system...</p>
+    <h1>Spelling Checker System</h1>
+    <p class="subtitle">BERT Spell Checker · Dataset: PubMed_20k_RCT</p>
   </header>
 
   <main class="grid">
-    <!-- Left Column: Editor, Controls, and Status Area -->
+    <!-- Text Editor, report -->
     <div class="left-stack">
       <section class="card editor-panel">
         <div class="panel-header">
           <div>
             <h2>Text Editor</h2>
-            <p class="hint">Input text.</p>
+            <!-- <p class="hint">Input text.</p> -->
           </div>
           <div class="legend-inline">
             <span class="badge nonword-badge">Non-word</span>
@@ -34,7 +34,7 @@
             class="editor-textarea"
             maxlength="500"
             rows="7"
-            placeholder="Type up to 500 characters (e.g., 'Flase, the quick brown foz jumps ovre the lazy dog.')"
+            placeholder="Provide input text..."
           ></textarea>
 
           <!-- Floating Inline Popover when clicking a highlighted word -->
@@ -48,31 +48,17 @@
           </div>
         </div>
 
-        <div class="counter-wrap">
-          <div class="progress-track">
-            <div id="charProgress" class="progress-fill"></div>
-          </div>
-          <span id="charCounter" class="counter">0 / 500</span>
-        </div>
-      </section>
-
-      <!-- Controls Card -->
-      <section class="card controls-panel">
-        <!-- <button id="checkBtn" class="btn primary" type="button">Check Spelling</button> -->
-        <button id="clearBtn" class="btn secondary" type="button">Clear</button>
-      </section>
-
       <!-- Status Area Card -->
       <section class="card status-panel">
         <h3>Status Area</h3>
-        <p id="statusText" class="status-text">Ready. Type text above or click Check Spelling.</p>
+        <p id="statusText" class="status-text"></p>
       </section>
     </div>
 
     <!-- Right Column: Corpus Explorer -->
     <section class="card corpus-panel">
       <div class="panel-header">
-        <h2>Corpus Vocabulary</h2>
+        <h2>Vocabulary</h2>
         <span id="corpusStats" class="pill-stat">Loading...</span>
       </div>
 
@@ -83,18 +69,13 @@
           class="search-input"
           placeholder="Search word..."
         />
-        <select id="corpusSort" class="select-input" aria-label="Sort order">
-          <option value="freq_desc">Sort: Frequency (High &rarr; Low)</option>
-          <option value="asc">Sort: A &rarr; Z</option>
-          <option value="desc">Sort: Z &rarr; A</option>
-        </select>
       </div>
 
       <div class="corpus-table-wrap">
         <table class="corpus-table">
           <thead>
             <tr>
-              <th>Word</th>
+              <th>Unigram</th>
               <th>Corpus Count</th>
             </tr>
           </thead>
